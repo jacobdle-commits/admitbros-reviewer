@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdmitBros essay reviewer</title>
+<meta name="description" content="An essay feedback tool for community college transfer students. A student picks a target school and essay type, pastes a transfer essay, and gets a score, strengths, specific fixes with rewrites, and a next step. Clean white page with ultramarine accents, like a writing coach or admissions essay grader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6068,#a2a4b4);--line:light-dark(#dfe1e6,#262a3d);--panel:light-dark(#f4f5fa,#151729);--acc:light-dark(#1d2bd8,#7c86ff);--accInk:#fff;--good:light-dark(#0f7a43,#5fd39a);--warn:light-dark(#b4410f,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.01em}.logo b{color:var(--acc)}
+header a{color:var(--acc);font-weight:600;text-decoration:none}
+.hero{padding:40px 0 22px}
+.hero h1{font-size:clamp(32px,5.2vw,52px);max-width:16ch}
+.hero p{color:var(--mute);font-size:17px;max-width:60ch;margin:14px 0 0}
+</style>
+<header><div class="wrap"><div class="logo">Admit<b>Bros</b></div><a href="https://whop.com/admitbros/" target="_blank" rel="noopener">Book 1:1 help</a></div></header>
+<section class="hero"><div class="wrap">
+<h1>Get your transfer essay reviewed in 60 seconds.</h1>
+<p>Paste your essay, pick where you're applying, and get a score, what's working, and exact fixes with rewritten lines. Built for community college students going for UCs, USC and beyond.</p>
+</div></section>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-bottom:48px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+select{min-height:46px}
+textarea{min-height:340px;resize:vertical;line-height:1.6}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin:8px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--acc);color:var(--accInk);font-weight:600;cursor:pointer;width:100%}
+.btn[disabled]{opacity:.55;cursor:wait}
+.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc);width:auto;min-height:44px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.out h2{font-size:28px}
+.empty{color:var(--mute)}
+.score{display:flex;align-items:center;gap:18px;margin:16px 0 6px}
+.dial{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:600 34px/1 Spectral,serif;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
+.dial span{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--panel)}
+.verdict{font-size:17px;font-weight:500}
+.bars{margin:18px 0}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--acc)}
+.out h3{font-size:20px;margin:22px 0 8px}
+ul.good{padding-left:20px;margin:0}ul.good li{margin:4px 0}ul.good li::marker{color:var(--good)}
+.fix{border-left:3px solid var(--warn);padding:4px 0 4px 14px;margin:14px 0}
+.fix p{margin:4px 0}
+.q{color:var(--mute);font-style:italic}
+.rw{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.rw::before{content:"Try: ";font-weight:600;color:var(--acc);font-style:normal}
+.next{background:var(--acc);color:var(--accInk);border-radius:12px;padding:16px 18px;margin-top:20px}
+.next b{display:block;margin-bottom:4px}
+.err{color:var(--warn)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;margin-right:8px;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+<main class="wrap tool">
+<form class="card" id="f">
+  <div class="row">
+    <div><label for="school">Target school</label>
+      <select id="school"><option>UCLA</option><option>UC Berkeley</option><option>USC</option><option>UC San Diego</option><option>UC Irvine</option><option>UC Davis</option><option>UC Santa Barbara</option><option>Other UC</option><option>Other 4-year school</option></select></div>
+    <div><label for="kind">Essay type</label>
+      <select id="kind"><option>UC Personal Insight Question</option><option>UC required transfer question (major prep)</option><option>Common App transfer essay</option><option>USC supplemental</option><option>Other / scholarship</option></select></div>
+  </div>
+  <label for="essay">Your essay</label>
+  <textarea id="essay" placeholder="Paste your essay here. Include the prompt at the top if you can."></textarea>
+  <div class="meta"><span id="wc">0 words</span><span id="lim"></span></div>
+  <button class="btn" id="go" type="submit">Review my essay</button>
+  <p class="note" id="avail">Feedback is AI-generated using the AdmitBros transfer framework. Use it as a coach, not a guarantee.</p>
+</form>
+
+<section class="card out" id="out" aria-live="polite">
+  <h2>Your feedback</h2>
+  <p class="empty">Paste an essay and hit review. You'll get a score out of 100, a breakdown across six areas, what's already strong, and line-by-line fixes.</p>
+</section>
+</main>
+
+<style>
+.coach{background:var(--acc);color:var(--accInk);padding:44px 0}
+.coach .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.coach .wrap{grid-template-columns:minmax(0,1fr)}}
+.coach h2{font-size:clamp(28px,4vw,40px)}
+.coach p{opacity:.9;margin:10px 0 0;max-width:56ch}
+.tiers{display:grid;gap:10px}
+.tier{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:14px 16px}
+.tier b{display:block;font-size:17px}
+a.tier{display:block;color:inherit;text-decoration:none}a.tier:hover{background:rgba(255,255,255,.18)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:18px;border-radius:10px;background:#fff;color:#1d2bd8;font-weight:700;text-decoration:none}
+footer{padding:22px 0;color:var(--mute);font-size:13px}
+</style>
+<section class="coach" id="coach"><div class="wrap">
+  <div><h2>Want a real person on your essay?</h2>
+  <p>The reviewer catches the big stuff. For a full read, strategy on your school list, and edits until it's done, work with AdmitBros directly.</p>
+  <a class="cta" href="https://whop.com/admitbros/" target="_blank" rel="noopener">Get help from AdmitBros →</a></div>
+  <div class="tiers">
+    <a class="tier" href="https://whop.com/admitbros/" target="_blank" rel="noopener"><b>Transfer guide →</b>The step-by-step playbook, from CC to your dream school.</a>
+    <a class="tier" href="https://whop.com/admitbros/" target="_blank" rel="noopener"><b>1:1 essay edit →</b>Line edits and a call to walk through every change.</a>
+  </div>
+</div></section>
+<footer><div class="wrap">AdmitBros · Not affiliated with any university. Feedback is advice, not an admissions decision.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const limits={'UC Personal Insight Question':350,'UC required transfer question (major prep)':350,'Common App transfer essay':650,'USC supplemental':250};
+const essay=$('#essay'),wc=$('#wc'),lim=$('#lim'),kind=$('#kind'),out=$('#out'),go=$('#go');
+const count=()=>{const n=(essay.value.trim().match(/\S+/g)||[]).length;const L=limits[kind.value];wc.textContent=n+' words';lim.textContent=L?('Limit '+L+(n>L?' · over by '+(n-L):'')):'';lim.style.color=L&&n>L?'var(--warn)':''};
+essay.addEventListener('input',count);kind.addEventListener('change',count);
+try{const d=localStorage.getItem('ab-draft');if(d)essay.value=d}catch(e){}
+essay.addEventListener('input',()=>{try{localStorage.setItem('ab-draft',essay.value)}catch(e){}});
+count();
+
+
+const AREAS=['Why transfer','Proof of growth at CC','Specific details','School & major fit','Voice','Structure & clarity'];
+
+function render(r){
+  const s=Math.max(0,Math.min(100,+r.score||0));
+  const areas=(r.areas||[]).slice(0,6);
+  out.innerHTML=`<h2>Your feedback</h2>
+  <div class="score"><div class="dial" style="--p:${s}"><span>${s}</span></div><div class="verdict">${esc(r.verdict)}</div></div>
+  <div class="bars">${AREAS.map((a,i)=>{const v=Math.max(0,Math.min(100,+areas[i]||0));return `<div class="bar"><span>${a}</span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`}).join('')}</div>
+  <h3>What's working</h3><ul class="good">${(r.strengths||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h3>Fix these</h3>${(r.fixes||[]).map(f=>`<div class="fix"><p><b>${esc(f.issue)}</b></p>${f.quote?`<p class="q">“${esc(f.quote)}”</p>`:''}${f.rewrite?`<p class="rw">${esc(f.rewrite)}</p>`:''}</div>`).join('')}
+  <div class="next"><b>Do this next</b>${esc(r.next)}</div>
+  <p class="note">Want someone to take it from here? <a href="https://whop.com/admitbros/" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">Get a 1:1 edit from AdmitBros</a>.</p>
+  <p class="note"><button class="btn ghost" id="again" type="button">Review a new draft</button></p>`;
+  $('#again').addEventListener('click',()=>{essay.focus();essay.scrollIntoView({behavior:'smooth',block:'center'})});
+}
+
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=(essay.value.trim().match(/\S+/g)||[]).length;
+  if(n<60){out.innerHTML='<h2>Your feedback</h2><p class="err">Paste at least a full paragraph (60+ words) so the review has something to work with.</p>';return}
+  go.disabled=true;go.innerHTML='<span class="spin"></span>Reading your essay…';
+  out.innerHTML='<h2>Your feedback</h2><p class="empty">Reading like an admissions reader would…</p>';
+  try{
+    const res=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:$('#school').value,kind:kind.value,essay:essay.value.trim()})});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok)throw {code:res.status===429?'rate_limited':'error',message:j.error};
+    render(j);
+  }catch(err){
+    const msg=err&&err.code==='rate_limited'?'Too many reviews right now. Wait a minute and try again.':'Something went wrong reading the feedback. Try again.';
+    out.innerHTML='<h2>Your feedback</h2><p class="err">'+esc(msg)+'</p>';
+  }finally{go.disabled=false;go.textContent='Review my essay'}
+});
+}
+</script>
+</body>
+</html>
