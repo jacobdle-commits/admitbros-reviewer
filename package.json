@@ -1,0 +1,5 @@
+{
+  "name": "admitbros-reviewer",
+  "private": true,
+  "engines": { "node": ">=18" }
+}
