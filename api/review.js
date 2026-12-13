@@ -70,7 +70,7 @@ module.exports = async (req, res) => {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 1500,
+        max_tokens: 4000,
         messages: [{ role: "user", content: buildPrompt(String(school).slice(0, 80), String(kind).slice(0, 80), String(essay)) }],
       }),
     });
@@ -79,8 +79,15 @@ module.exports = async (req, res) => {
       console.error("Anthropic error", data);
       return res.status(502).json({ error: "Review service error." });
     }
-    const text = (data.content || []).map(b => b.text || "").join("");
-    const json = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    const blocks = data.content || [];
+    const text = blocks.filter(b => b.type === "text").map(b => b.text || "").join("");
+    const start = text.indexOf("{"), end = text.lastIndexOf("}");
+    if (start < 0 || end <= start) {
+      const info = { stop_reason: data.stop_reason, types: blocks.map(b => b.type), model: data.model };
+      console.error("No JSON in reply", info, text.slice(0, 300));
+      return res.status(502).json({ error: "Review service error.", info });
+    }
+    const json = JSON.parse(text.slice(start, end + 1));
     return res.status(200).json(json);
   } catch (e) {
     console.error(e);
